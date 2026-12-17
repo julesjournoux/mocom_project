@@ -1,0 +1,11 @@
+# fichiers produits par les simulations (volumineux, régénérables)
+results/tripinfo_fixed.xml
+tripinfo*.xml
+summary*.xml
+*.log
+# python
+__pycache__/
+*.pyc
+.venv/
+# fichiers temporaires de netconvert
+_plain/
