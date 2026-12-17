@@ -1,0 +1,4 @@
+<additional>
+  <busStop id="bs_B4C4" lane="B4C4_0" startPos="80" endPos="95" friendlyPos="true" name="Arret Est B4-C4"/>
+  <busStop id="bs_C4B4" lane="C4B4_0" startPos="80" endPos="95" friendlyPos="true" name="Arret Ouest C4-B4"/>
+</additional>

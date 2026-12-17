@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+  <vType id="bus" vClass="bus" length="12" width="2.55" maxSpeed="13.9" accel="1.2" decel="4.0" sigma="0.3" minGap="2.5" emissionClass="HBEFA4/UBus_Std_gt15-18t_Euro-VIs_D-E" personCapacity="80"/>
+  <vType id="bike" vClass="bicycle" length="1.6" width="0.65" maxSpeed="5.5" accel="1.2" decel="3.0" sigma="0.5" minGap="0.5" emissionClass="Zero"/>
+  <route id="r_bus1_fwd" edges="C0C1 C1C2 C2C3 C3C4 C4C5"/>
+  <route id="r_bus1_bwd" edges="C5C4 C4C3 C3C2 C2C1 C1C0"/>
+  <route id="r_bus2_fwd" edges="E0E1 E1E2 E2E3 E3E4 E4E5"/>
+  <route id="r_bus2_bwd" edges="E5E4 E4E3 E3E2 E2E1 E1E0"/>
+  <route id="r_bus3_fwd" edges="A4B4 B4C4 C4D4 D4E4 E4F4"/>
+  <route id="r_bus3_bwd" edges="F4E4 E4D4 D4C4 C4B4 B4A4"/>
+  <route id="r_bike_BN" edges="B0B1 B1B2 B2B3 B3B4 B4B5"/>
+  <route id="r_bike_BS" edges="B5B4 B4B3 B3B2 B2B1 B1B0"/>
+  <route id="r_bike_DN" edges="D0D1 D1D2 D2D3 D3D4 D4D5"/>
+  <route id="r_bike_DS" edges="D5D4 D4D3 D3D2 D2D1 D1D0"/>
+  <flow id="bus1_fwd" type="bus" route="r_bus1_fwd" begin="0" end="3600" period="60" departLane="best" departSpeed="max"></flow>
+  <flow id="bus1_bwd" type="bus" route="r_bus1_bwd" begin="0" end="3600" period="60" departLane="best" departSpeed="max"></flow>
+  <flow id="bike_BN_0" type="bike" route="r_bike_BN" begin="0" end="720" period="exp(0.04)" departLane="0" departSpeed="max"/>
+  <flow id="bike_BS_0" type="bike" route="r_bike_BS" begin="0" end="720" period="exp(0.04)" departLane="0" departSpeed="max"/>
+  <flow id="bike_DN_0" type="bike" route="r_bike_DN" begin="0" end="720" period="exp(0.04)" departLane="0" departSpeed="max"/>
+  <flow id="bike_DS_0" type="bike" route="r_bike_DS" begin="0" end="720" period="exp(0.04)" departLane="0" departSpeed="max"/>
+  <flow id="bus3_fwd" type="bus" route="r_bus3_fwd" begin="60" end="3600" period="300" departLane="best" departSpeed="max"><stop busStop="bs_B4C4" duration="20"/></flow>
+  <flow id="bus3_bwd" type="bus" route="r_bus3_bwd" begin="60" end="3600" period="300" departLane="best" departSpeed="max"><stop busStop="bs_C4B4" duration="20"/></flow>
+  <flow id="bus2_fwd" type="bus" route="r_bus2_fwd" begin="180" end="3600" period="180" departLane="best" departSpeed="max"></flow>
+  <flow id="bus2_bwd" type="bus" route="r_bus2_bwd" begin="180" end="3600" period="180" departLane="best" departSpeed="max"></flow>
+  <flow id="bike_BN_1" type="bike" route="r_bike_BN" begin="720" end="1440" period="exp(0.07)" departLane="0" departSpeed="max"/>
+  <flow id="bike_BS_1" type="bike" route="r_bike_BS" begin="720" end="1440" period="exp(0.07)" departLane="0" departSpeed="max"/>
+  <flow id="bike_DN_1" type="bike" route="r_bike_DN" begin="720" end="1440" period="exp(0.07)" departLane="0" departSpeed="max"/>
+  <flow id="bike_DS_1" type="bike" route="r_bike_DS" begin="720" end="1440" period="exp(0.07)" departLane="0" departSpeed="max"/>
+  <flow id="bike_BN_2" type="bike" route="r_bike_BN" begin="1440" end="2160" period="exp(0.1)" departLane="0" departSpeed="max"/>
+  <flow id="bike_BS_2" type="bike" route="r_bike_BS" begin="1440" end="2160" period="exp(0.1)" departLane="0" departSpeed="max"/>
+  <flow id="bike_DN_2" type="bike" route="r_bike_DN" begin="1440" end="2160" period="exp(0.1)" departLane="0" departSpeed="max"/>
+  <flow id="bike_DS_2" type="bike" route="r_bike_DS" begin="1440" end="2160" period="exp(0.1)" departLane="0" departSpeed="max"/>
+  <flow id="bike_BN_3" type="bike" route="r_bike_BN" begin="2160" end="2880" period="exp(0.07)" departLane="0" departSpeed="max"/>
+  <flow id="bike_BS_3" type="bike" route="r_bike_BS" begin="2160" end="2880" period="exp(0.07)" departLane="0" departSpeed="max"/>
+  <flow id="bike_DN_3" type="bike" route="r_bike_DN" begin="2160" end="2880" period="exp(0.07)" departLane="0" departSpeed="max"/>
+  <flow id="bike_DS_3" type="bike" route="r_bike_DS" begin="2160" end="2880" period="exp(0.07)" departLane="0" departSpeed="max"/>
+  <flow id="bike_BN_4" type="bike" route="r_bike_BN" begin="2880" end="3600" period="exp(0.04)" departLane="0" departSpeed="max"/>
+  <flow id="bike_BS_4" type="bike" route="r_bike_BS" begin="2880" end="3600" period="exp(0.04)" departLane="0" departSpeed="max"/>
+  <flow id="bike_DN_4" type="bike" route="r_bike_DN" begin="2880" end="3600" period="exp(0.04)" departLane="0" departSpeed="max"/>
+  <flow id="bike_DS_4" type="bike" route="r_bike_DS" begin="2880" end="3600" period="exp(0.04)" departLane="0" departSpeed="max"/>
+</routes>
