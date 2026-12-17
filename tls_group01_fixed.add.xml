@@ -1,0 +1,30 @@
+<additional>
+  <tlLogic id="B1" type="static" programID="group01_fixed" offset="0">
+    <phase duration="21" state="GgGGrgrrrGgGGrgrrr"/>
+    <phase duration="3" state="ygyyrgrrrygyyrgrrr"/>
+    <phase duration="1" state="rgrrrgrrrrgrrrgrrr"/>
+    <phase duration="19" state="rgrrGgrrrrgrrGgrrr"/>
+    <phase duration="3" state="rgrrygrrrrgrrygrrr"/>
+    <phase duration="1" state="rgrrrgrrrrgrrrgrrr"/>
+    <phase duration="27" state="rgrrrgGGrrgrrrgGGr"/>
+    <phase duration="3" state="rgrrrgyyrrgrrrgyyr"/>
+    <phase duration="1" state="rgrrrgrrrrgrrrgrrr"/>
+    <phase duration="37" state="rgrrrgrrGrgrrrgrrG"/>
+    <phase duration="3" state="rgrrrgrryrgrrrgrry"/>
+    <phase duration="1" state="rgrrrgrrrrgrrrgrrr"/>
+  </tlLogic>
+  <tlLogic id="C1" type="static" programID="group01_fixed" offset="0">
+    <phase duration="25" state="gGGrgrrrgGGrgrrr"/>
+    <phase duration="3" state="gyyrgrrrgyyrgrrr"/>
+    <phase duration="1" state="grrrgrrrgrrrgrrr"/>
+    <phase duration="31" state="grrGgrrrgrrGgrrr"/>
+    <phase duration="3" state="grrygrrrgrrygrrr"/>
+    <phase duration="1" state="grrrgrrrgrrrgrrr"/>
+    <phase duration="20" state="grrrgGGrgrrrgGGr"/>
+    <phase duration="3" state="grrrgyyrgrrrgyyr"/>
+    <phase duration="1" state="grrrgrrrgrrrgrrr"/>
+    <phase duration="28" state="grrrgrrGgrrrgrrG"/>
+    <phase duration="3" state="grrrgrrygrrrgrry"/>
+    <phase duration="1" state="grrrgrrrgrrrgrrr"/>
+  </tlLogic>
+</additional>
