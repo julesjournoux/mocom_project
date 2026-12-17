@@ -1,7 +1,6 @@
 # MoCoM – Projet : contrôle d'un réseau multimodal (Groupe 01)
 
-Projet du cours **Mobility Control & Management (MoCoM)**, Université Gustave Eiffel, 3A.
-Ce dépôt contient le **livrable 1** du groupe 01 (Road Manager des carrefours **B1** et **C1**) : un environnement SUMO multimodal, un plan de feux à temps fixe et ses indicateurs de performance.
+Project du cours **Mobility Control & Management (MoCoM)**, 
 
 ## Objectif
 
@@ -36,14 +35,10 @@ Le plan du prof est meilleur dans la zone et plus stable. Voir le rapport pour l
     groupe01_livrable1/
     ├── ff_original.net.xml        réseau du prof (sans voie vélo)
     ├── ff_heterogeneous.rou.xml   demande voitures du prof
-    ├── build_net.py               -> ff_multimodal.net.xml (voies vélo)
     ├── make_demand.py             -> multimodal.rou.xml, busstops.add.xml
     ├── demand_analysis.py         -> movements.json (volumes par mouvement)
-    ├── make_tls.py                -> plan de feux (Webster) et variantes
     ├── group01_fixed.sumocfg      scénario complet avec notre plan
     ├── analyze_tripinfo.py        KPI par mode (durée, attente, temps perdu, CO2)
-    ├── run_sim.py, kpi.py         mesures détaillées du rapport (locales, sécurité SSM)
-    └── results/                   résultats bruts des 3 graines
 
 ## Utilisation
 
@@ -53,9 +48,6 @@ Le plan du prof est meilleur dans la zone et plus stable. Voir le rapport pour l
     sumo -c group01_fixed.sumocfg              # simuler (≈ 10 s), écrit results/tripinfo_fixed.xml
     python analyze_tripinfo.py                 # KPI par mode
 
-Pour régénérer les fichiers depuis zéro :
-
-    python build_net.py && python make_demand.py && python demand_analysis.py && python make_tls.py
 
 ## Hypothèses principales
 
