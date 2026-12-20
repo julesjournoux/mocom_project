@@ -45,5 +45,8 @@ The first four scripts give the same files as those in `scenario/`. One simulati
 ## Main result of deliverable 1
 Webster plan (cycle 120 s) against the teacher's reference plan (cycle 174 s), mean of 3 seeds: time loss in the B1–C1 zone 157 ± 31 against 133 ± 1 person·h; on the whole network 646 ± 38 against 639 ± 14 person·h. See `reports/d1/`.
 
+## Use of AI
+Claude (Anthropic, model Claude Sonnet 5.5) was used as a coding assistant during this project, mainly to debug the SUMO and Python scripts, to restructure the repository (scenario, scripts, notebooks, results, reports folders) and clean up the code. It also helped with the git workflow and with the wording of the README above. The modelling choices, the simulation runs and the results are ours, and we checked that the stored results can be reproduced with the scripts.
+
 ## Authors
 Jules Journoux, Nicolas Lapierre.
