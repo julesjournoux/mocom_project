@@ -1,11 +1,13 @@
-# fichiers produits par les simulations (volumineux, régénérables)
-results/tripinfo_fixed.xml
-tripinfo*.xml
-summary*.xml
+# fichiers produits par les simulations (gros, regenerables)
+runs/
+scenario/tripinfo*.xml
+scenario/summary*.xml
+scenario/_plain/
 *.log
-# python
+# python / notebooks
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
 .venv/
-# fichiers temporaires de netconvert
-_plain/
+# documents du cours (ne pas publier)
+*.pdf

@@ -1,0 +1,210 @@
+{
+ "std_c120_s1": {
+  "global": {
+   "car-car": {
+    "n": 40166,
+    "ttc_lt_1_5": 15266,
+    "min_ttc": 0.0,
+    "max_drac": 11.42,
+    "pet_lt_2": 256,
+    "crossing": 4135
+   },
+   "bus-car": {
+    "n": 1442,
+    "ttc_lt_1_5": 562,
+    "min_ttc": 0.0,
+    "max_drac": 5.7,
+    "pet_lt_2": 2,
+    "crossing": 240
+   },
+   "bike-car": {
+    "n": 1529,
+    "ttc_lt_1_5": 744,
+    "min_ttc": 0.12,
+    "max_drac": 13.32,
+    "pet_lt_2": 155,
+    "crossing": 1529
+   },
+   "bike-bike": {
+    "n": 3621,
+    "ttc_lt_1_5": 1630,
+    "min_ttc": 0.17,
+    "max_drac": 8.7,
+    "pet_lt_2": 0,
+    "crossing": 0
+   },
+   "bus-bus": {
+    "n": 58,
+    "ttc_lt_1_5": 30,
+    "min_ttc": 0.68,
+    "max_drac": 4.91,
+    "pet_lt_2": 0,
+    "crossing": 4
+   },
+   "bike-bus": {
+    "n": 2,
+    "ttc_lt_1_5": 0,
+    "min_ttc": 2.17,
+    "max_drac": 0.83,
+    "pet_lt_2": 0,
+    "crossing": 2
+   }
+  },
+  "B1": {
+   "car-car": {
+    "n": 1773,
+    "ttc_lt_1_5": 710,
+    "min_ttc": 0.0,
+    "max_drac": 5.78,
+    "pet_lt_2": 0,
+    "crossing": 167
+   },
+   "bike-car": {
+    "n": 105,
+    "ttc_lt_1_5": 48,
+    "min_ttc": 0.13,
+    "max_drac": 9.24,
+    "pet_lt_2": 10,
+    "crossing": 105
+   },
+   "bike-bike": {
+    "n": 795,
+    "ttc_lt_1_5": 313,
+    "min_ttc": 0.19,
+    "max_drac": 7.17,
+    "pet_lt_2": 0,
+    "crossing": 0
+   }
+  },
+  "C1": {
+   "car-car": {
+    "n": 1951,
+    "ttc_lt_1_5": 697,
+    "min_ttc": 0.56,
+    "max_drac": 5.74,
+    "pet_lt_2": 0,
+    "crossing": 148
+   },
+   "bus-car": {
+    "n": 208,
+    "ttc_lt_1_5": 68,
+    "min_ttc": 0.0,
+    "max_drac": 5.57,
+    "pet_lt_2": 0,
+    "crossing": 56
+   },
+   "bus-bus": {
+    "n": 7,
+    "ttc_lt_1_5": 2,
+    "min_ttc": 0.68,
+    "max_drac": 4.87,
+    "pet_lt_2": 0,
+    "crossing": 0
+   }
+  }
+ },
+ "teacher_s1": {
+  "global": {
+   "car-car": {
+    "n": 40088,
+    "ttc_lt_1_5": 15201,
+    "min_ttc": 0.19,
+    "max_drac": 11.58,
+    "pet_lt_2": 277,
+    "crossing": 3858
+   },
+   "bus-car": {
+    "n": 1426,
+    "ttc_lt_1_5": 571,
+    "min_ttc": 0.0,
+    "max_drac": 5.76,
+    "pet_lt_2": 6,
+    "crossing": 260
+   },
+   "bike-car": {
+    "n": 1481,
+    "ttc_lt_1_5": 726,
+    "min_ttc": 0.13,
+    "max_drac": 15.8,
+    "pet_lt_2": 162,
+    "crossing": 1481
+   },
+   "bike-bike": {
+    "n": 3480,
+    "ttc_lt_1_5": 1602,
+    "min_ttc": 0.17,
+    "max_drac": 8.44,
+    "pet_lt_2": 0,
+    "crossing": 0
+   },
+   "bus-bus": {
+    "n": 47,
+    "ttc_lt_1_5": 23,
+    "min_ttc": 0.67,
+    "max_drac": 4.87,
+    "pet_lt_2": 0,
+    "crossing": 4
+   },
+   "bike-bus": {
+    "n": 2,
+    "ttc_lt_1_5": 0,
+    "min_ttc": 2.07,
+    "max_drac": 1.63,
+    "pet_lt_2": 0,
+    "crossing": 2
+   }
+  },
+  "B1": {
+   "car-car": {
+    "n": 1577,
+    "ttc_lt_1_5": 600,
+    "min_ttc": 0.56,
+    "max_drac": 5.64,
+    "pet_lt_2": 0,
+    "crossing": 88
+   },
+   "bike-car": {
+    "n": 107,
+    "ttc_lt_1_5": 45,
+    "min_ttc": 0.14,
+    "max_drac": 11.08,
+    "pet_lt_2": 11,
+    "crossing": 107
+   },
+   "bike-bike": {
+    "n": 760,
+    "ttc_lt_1_5": 330,
+    "min_ttc": 0.19,
+    "max_drac": 7.43,
+    "pet_lt_2": 0,
+    "crossing": 0
+   }
+  },
+  "C1": {
+   "bus-car": {
+    "n": 240,
+    "ttc_lt_1_5": 101,
+    "min_ttc": 0.0,
+    "max_drac": 5.63,
+    "pet_lt_2": 0,
+    "crossing": 33
+   },
+   "car-car": {
+    "n": 1666,
+    "ttc_lt_1_5": 625,
+    "min_ttc": 0.56,
+    "max_drac": 5.72,
+    "pet_lt_2": 0,
+    "crossing": 96
+   },
+   "bus-bus": {
+    "n": 10,
+    "ttc_lt_1_5": 2,
+    "min_ttc": 0.72,
+    "max_drac": 4.57,
+    "pet_lt_2": 0,
+    "crossing": 0
+   }
+  }
+ }
+}

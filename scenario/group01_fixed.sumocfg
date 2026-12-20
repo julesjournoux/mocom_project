@@ -1,14 +1,15 @@
 <configuration>
-  <!-- Scenario complet avec le plan de feux du groupe 01 sur B1 et C1 (programme group01_fixed) -->
+  <!-- Scenario complet avec le plan de feux du groupe 01 sur B1 et C1 (programme group01_fixed).
+       Lancer depuis la racine du projet :  sumo -c scenario/group01_fixed.sumocfg  (sorties ecrites dans scenario/) -->
   <input>
     <net-file value="ff_multimodal.net.xml"/>
-    <route-files value="ff_heterogeneous.rou.xml,multimodal.rou.xml"/>
+    <route-files value="../sumo/ff_heterogeneous.rou.xml,multimodal.rou.xml"/>
     <additional-files value="busstops.add.xml,tls_group01_fixed.add.xml"/>
   </input>
   <time><begin value="0"/><end value="3600"/></time>
   <processing><ignore-route-errors value="true"/><time-to-teleport value="-1"/></processing>
   <output>
-    <tripinfo-output value="results/tripinfo_fixed.xml"/>
+    <tripinfo-output value="tripinfo_fixed.xml"/>
     <tripinfo-output.write-unfinished value="true"/>
   </output>
   <emissions><device.emissions.probability value="1"/></emissions>

@@ -1,9 +1,9 @@
 # KPI simples, dans le style du TP1 : on lit tripinfo.xml (1 ligne par vehicule) et on fait des moyennes par mode.
-# Utilisation :  sumo -c group01_fixed.sumocfg     puis     python analyze_tripinfo.py
+# Utilisation (depuis la racine) :  sumo -c scenario/group01_fixed.sumocfg   puis   python scripts/analyze_tripinfo.py
 import xml.etree.ElementTree as ET
 import pandas as pd
 
-root = ET.parse("results/tripinfo_fixed.xml").getroot()
+root = ET.parse("scenario/tripinfo_fixed.xml").getroot()
 
 rows = []
 for trip in root.findall("tripinfo"):

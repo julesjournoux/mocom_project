@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-10T12:11:06.005533+00:00 by Eclipse SUMO netconvert 1.29.0
+<!-- generated on 2026-12-20T10:37:00.160779+00:00 by Eclipse SUMO netconvert 1.29.0
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <node-files value="/home/claude/work/groupe01_livrable1/_plain/ff.nod.xml"/>
-        <edge-files value="/home/claude/work/groupe01_livrable1/_plain/ff.edg.xml"/>
-        <connection-files value="/home/claude/work/groupe01_livrable1/_plain/ff.con.xml"/>
-        <tllogic-files value="/home/claude/work/groupe01_livrable1/_plain/ff.tll.xml"/>
+        <node-files value="/home/claude/proj/scenario/_plain/ff.nod.xml"/>
+        <edge-files value="/home/claude/proj/scenario/_plain/ff.edg.xml"/>
+        <connection-files value="/home/claude/proj/scenario/_plain/ff.con.xml"/>
+        <tllogic-files value="/home/claude/proj/scenario/_plain/ff.tll.xml"/>
     </input>
 
     <output>
-        <output-file value="/home/claude/work/groupe01_livrable1/ff_multimodal.net.xml"/>
+        <output-file value="/home/claude/proj/scenario/ff_multimodal.net.xml"/>
     </output>
 
     <tls_building>

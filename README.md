@@ -1,58 +1,41 @@
-# MoCoM – Projet : contrôle d'un réseau multimodal (Groupe 01)
+# MoCoM project – Group 01 (Road managers of B1 and C1)
 
-Project du cours **Mobility Control & Management (MoCoM)**, 
+Course project of Mobility Control & Management (Université Gustave Eiffel, 2026–27): a multimodal SUMO model of a 4×4 grid (cars, buses, bicycles) and the control of the traffic lights of intersections **B1** and **C1**.
 
-## Objectif
-
-Construire une simulation SUMO d'une grille 4×4 avec voitures, bus et vélos, puis régler et évaluer le contrôle à temps fixe de deux carrefours à feux, en comparant les trois modes.
-
-## Le scénario
-
-| Élément | Contenu |
-| --- | --- |
-| Réseau | grille 4×4 du prof ; sur les axes B et D, une 4ᵉ voie réservée aux vélos (1,5 m), vélos interdits sur les voies voiture |
-| Voitures | demande hétérogène du prof (≈ 6 500 voitures sur 1 h), inchangée |
-| Bus | ligne 1 : C0↔C5 toutes les 1 min ; ligne 2 : E0↔E5 toutes les 3 min (départ à 180 s) ; ligne 3 : A4↔F4 toutes les 5 min (départ à 60 s), arrêt de 20 s entre B4 et C4 |
-| Vélos | flux de Poisson sur les axes B et D, dans les deux sens : 0,04 → 0,07 → 0,10 → 0,07 → 0,04 vélo/s par tranches de 12 min |
-| Durée | 3 600 s |
-
-## Le contrôle
-
-Plan à 4 phases sur B1 et C1 (nord-sud tout droit, nord-sud gauche, est-ouest tout droit, est-ouest gauche), cycle commun de 120 s dimensionné avec la méthode de **Webster** à partir des volumes de la période de pointe. Les tourne-à-droite restent en vert permissif. Ce plan est comparé au plan de référence du prof (cycle de 174 s).
-
-## Résultats (3 graines)
-
-| | Plan Webster 120 s | Plan du prof 174 s |
+## Status
+| Deliverable | Content | Where |
 | --- | --- | --- |
-| Temps perdu, zone B1+C1 (pers·h) | 156,8 ± 25,5 | 133,3 ± 0,6 |
-| Temps perdu, réseau entier (pers·h) | 646,1 ± 30,9 | 638,6 ± 11,0 |
-| Temps perdu par véhicule, zone : voiture / bus / vélo (s) | 91 / 85 / 89 | 81 / 68 / 71 |
+| D1 | multimodal environment, fixed-time (Webster) plan, KPIs | `scenario/`, `results/d1/`, `reports/d1/` |
+| D2 | adaptive control | to do |
 
-Le plan du prof est meilleur dans la zone et plus stable. Voir le rapport pour l'analyse, les hypothèses et les limites.
+## Structure
+    sumo/          teacher's files (original network and car demand) – not modified
+    scenario/      our SUMO scenario: networks, bus and bike demand, traffic-light plans, .sumocfg
+    scripts/       Python scripts that build the scenario, run the simulations and compute the KPIs
+    notebooks/     notebooks that produce the figures and numbers of the reports
+    results/d1/    KPI results of deliverable 1 (3 seeds)
+    reports/d1/    report of deliverable 1 and its figures
+    runs/          raw simulation outputs (not tracked by git)
 
-## Structure du dépôt
+## Run the deliverable 1 scenario
+From the project root, in the `mocom` conda environment:
 
-    groupe01_livrable1/
-    ├── ff_original.net.xml        réseau du prof (sans voie vélo)
-    ├── ff_heterogeneous.rou.xml   demande voitures du prof
-    ├── make_demand.py             -> multimodal.rou.xml, busstops.add.xml
-    ├── demand_analysis.py         -> movements.json (volumes par mouvement)
-    ├── group01_fixed.sumocfg      scénario complet avec notre plan
-    ├── analyze_tripinfo.py        KPI par mode (durée, attente, temps perdu, CO2)
+    sumo-gui -c scenario/group01_fixed.sumocfg            # watch it
+    sumo -c scenario/group01_fixed.sumocfg                # run it (about 10 s)
+    python scripts/analyze_tripinfo.py                    # simple KPIs per mode
 
-## Utilisation
+## Rebuild everything (deliverable 1)
+    python scripts/build_net.py        # scenario/ff_multimodal.net.xml (bike lanes on axes B and D)
+    python scripts/make_demand.py      # scenario/multimodal.rou.xml and busstops.add.xml
+    python scripts/demand_analysis.py  # scenario/movements.json (peak volumes at B1 and C1)
+    python scripts/make_tls.py         # traffic-light plans (Webster plan = group01_fixed)
+    python scripts/reproduce_d1.py     # 2 plans x 3 seeds -> results/d1/*.json (about 20 min)
+    jupyter nbconvert --to notebook --execute --inplace notebooks/d1_report_figures.ipynb
 
-    conda activate mocom
-    cd groupe01_livrable1
-    sumo-gui -c group01_fixed.sumocfg          # visualiser
-    sumo -c group01_fixed.sumocfg              # simuler (≈ 10 s), écrit results/tripinfo_fixed.xml
-    python analyze_tripinfo.py                 # KPI par mode
+`build_net.py`, `make_demand.py` and `make_tls.py` give the same files as the ones in `scenario/`; one simulation reproduces the stored KPIs exactly for the same seed and SUMO version (1.29 used here).
 
+## Main result of D1
+Webster plan (cycle 120 s) against the teacher's reference plan (cycle 174 s), mean of 3 seeds: time loss in the B1–C1 zone 157 ± 31 against 133 ± 1 person·h; on the whole network 646 ± 38 against 639 ± 14 person·h. See `reports/d1/`.
 
-## Hypothèses principales
-
-Débits de saturation (1 800 veh/h/voie tout droit, 1 700 à gauche), équivalent voiture du bus = 2, occupations (voiture 1,3 ; bus 25 ; vélo 1 personne), demande acheminée par plus court chemin, un quai d'arrêt de bus par sens. Les autres carrefours des axes B et D ont le plan par défaut de 90 s.
-
-## Équipe
-
-Groupe 01 – MoCoM, 2026–2027.
+## Authors
+Jules Journoux, Nicolas Lapierre.
