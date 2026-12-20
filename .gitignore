@@ -11,3 +11,4 @@ __pycache__/
 .venv/
 # documents du cours (ne pas publier)
 *.pdf
+~$*
