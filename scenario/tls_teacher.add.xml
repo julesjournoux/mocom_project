@@ -1,0 +1,38 @@
+<additional>
+  <tlLogic id="B1" type="static" programID="teacher" offset="0">
+    <phase duration="30" state="rgrrrgGGrrgrrrgGGr"/>
+    <phase duration="3" state="rgrrrgGGrrgrrrgyyr"/>
+    <phase duration="15" state="rgrrrgGGGrgrrrgrrr"/>
+    <phase duration="3" state="rgrrrgyyyrgrrrgrrr"/>
+    <phase duration="15" state="rgrrrgrrrrgrrrgGGG"/>
+    <phase duration="3" state="rgrrrgrrrrgrrrgyyG"/>
+    <phase duration="15" state="rgrrrgrrGrgrrrgrrG"/>
+    <phase duration="3" state="rgrrrgrryrgrrrgrry"/>
+    <phase duration="30" state="GgGGrgrrrGgGGrgrrr"/>
+    <phase duration="3" state="ygyyrgrrrGgGGrgrrr"/>
+    <phase duration="15" state="rgrrrgrrrGgGGGgrrr"/>
+    <phase duration="3" state="rgrrrgrrrygyyygrrr"/>
+    <phase duration="15" state="GgGGGgrrrrgrrrgrrr"/>
+    <phase duration="3" state="ygyyGgrrrrgrrrgrrr"/>
+    <phase duration="15" state="rgrrGgrrrrgrrGgrrr"/>
+    <phase duration="3" state="rgrrygrrrrgrrygrrr"/>
+  </tlLogic>
+  <tlLogic id="C1" type="static" programID="teacher" offset="0">
+    <phase duration="30" state="grrrgGGrgrrrgGGr"/>
+    <phase duration="3" state="grrrgGGrgrrrgyyr"/>
+    <phase duration="15" state="grrrgGGGgrrrgrrr"/>
+    <phase duration="3" state="grrrgyyygrrrgrrr"/>
+    <phase duration="15" state="grrrgrrrgrrrgGGG"/>
+    <phase duration="3" state="grrrgrrrgrrrgyyG"/>
+    <phase duration="15" state="grrrgrrGgrrrgrrG"/>
+    <phase duration="3" state="grrrgrrygrrrgrry"/>
+    <phase duration="30" state="gGGrgrrrgGGrgrrr"/>
+    <phase duration="3" state="gyyrgrrrgGGrgrrr"/>
+    <phase duration="15" state="grrrgrrrgGGGgrrr"/>
+    <phase duration="3" state="grrrgrrrgyyygrrr"/>
+    <phase duration="15" state="gGGGgrrrgrrrgrrr"/>
+    <phase duration="3" state="gyyGgrrrgrrrgrrr"/>
+    <phase duration="15" state="grrGgrrrgrrGgrrr"/>
+    <phase duration="3" state="grrygrrrgrrygrrr"/>
+  </tlLogic>
+</additional>

@@ -2,14 +2,8 @@
 
 Course project of Mobility Control & Management (Université Gustave Eiffel, 2026–27): a multimodal SUMO model of a 4×4 grid (cars, buses, bicycles) and the control of the traffic lights of intersections **B1** and **C1**.
 
-## Status
-| Deliverable | Content | Where |
-| --- | --- | --- |
-| D1 | multimodal environment, fixed-time (Webster) plan, KPIs | `scenario/`, `results/d1/`, `reports/d1/` |
-| D2 | adaptive control | to do |
-
 ## Structure
-    sumo/          teacher's files (original network and car demand) – not modified
+    sumo/          teacher's files (original network and car demand), not modified
     scenario/      our SUMO scenario: networks, bus and bike demand, traffic-light plans, .sumocfg
     scripts/       Python scripts that build the scenario, run the simulations and compute the KPIs
     notebooks/     notebooks that produce the figures and numbers of the reports
@@ -17,24 +11,38 @@ Course project of Mobility Control & Management (Université Gustave Eiffel, 202
     reports/d1/    report of deliverable 1 and its figures
     runs/          raw simulation outputs (not tracked by git)
 
-## Run the deliverable 1 scenario
+## Run the scenario
 From the project root, in the `mocom` conda environment:
 
-    sumo-gui -c scenario/group01_fixed.sumocfg            # watch it
-    sumo -c scenario/group01_fixed.sumocfg                # run it (about 10 s)
-    python scripts/analyze_tripinfo.py                    # simple KPIs per mode
+    sumo-gui -c scenario/group01_fixed.sumocfg      # watch it
+    sumo -c scenario/group01_fixed.sumocfg          # run it (about 10 s)
+    python scripts/analyze_tripinfo.py              # simple KPIs per mode
 
-## Rebuild everything (deliverable 1)
-    python scripts/build_net.py        # scenario/ff_multimodal.net.xml (bike lanes on axes B and D)
-    python scripts/make_demand.py      # scenario/multimodal.rou.xml and busstops.add.xml
-    python scripts/demand_analysis.py  # scenario/movements.json (peak volumes at B1 and C1)
-    python scripts/make_tls.py         # traffic-light plans (Webster plan = group01_fixed)
-    python scripts/reproduce_d1.py     # 2 plans x 3 seeds -> results/d1/*.json (about 20 min)
+## What each script does
+| Script | What it does |
+| --- | --- |
+| `build_net.py` | Takes the teacher's network and adds a bike lane on every edge of axes B and D (bikes forbidden on the car lanes). Writes `scenario/ff_multimodal.net.xml`. |
+| `make_demand.py` | Writes the 3 bus lines, the bus stop and the Poisson bike flows: `multimodal.rou.xml` and `busstops.add.xml`. |
+| `demand_analysis.py` | Counts the cars per movement at B1 and C1 during the peak. Writes `scenario/movements.json`. |
+| `make_tls.py` | Computes our plan with Webster's method (`tls_webster.add.xml`) and adapts the teacher's plan to the new lanes (`tls_teacher.add.xml`). |
+| `analyze_tripinfo.py` | Reads the SUMO output of one run and prints time loss, waiting time and CO2 per mode (same idea as TP1). |
+| `run_sim.py` | Runs one simulation with a given plan and seed, and measures queues and local indicators (B1+C1 zone) with TraCI. |
+| `kpi.py` | Turns the outputs of `run_sim.py` into the KPIs of the report (per mode, local and network, safety). |
+| `reproduce_d1.py` | Runs both plans with 3 seeds and rewrites `results/d1/`. |
+
+## Rebuild everything
+In this order, from the project root:
+
+    python scripts/build_net.py
+    python scripts/make_demand.py
+    python scripts/demand_analysis.py
+    python scripts/make_tls.py
+    python scripts/reproduce_d1.py        # about 20 minutes
     jupyter nbconvert --to notebook --execute --inplace notebooks/d1_report_figures.ipynb
 
-`build_net.py`, `make_demand.py` and `make_tls.py` give the same files as the ones in `scenario/`; one simulation reproduces the stored KPIs exactly for the same seed and SUMO version (1.29 used here).
+The first four scripts give the same files as those in `scenario/`. One simulation reproduces the stored KPIs exactly for the same seed and SUMO version (1.29 used here).
 
-## Main result of D1
+## Main result of deliverable 1
 Webster plan (cycle 120 s) against the teacher's reference plan (cycle 174 s), mean of 3 seeds: time loss in the B1–C1 zone 157 ± 31 against 133 ± 1 person·h; on the whole network 646 ± 38 against 639 ± 14 person·h. See `reports/d1/`.
 
 ## Authors

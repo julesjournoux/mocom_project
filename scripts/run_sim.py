@@ -1,5 +1,5 @@
 """Lance le scénario multimodal avec un programme de feux donné et mesure les KPI.
-usage : python run_sim.py <programme|default> <dossier_sortie> [seed]
+usage : python run_sim.py <webster|teacher> <dossier_sortie> [seed]
  - KPI GLOBAUX : sorties SUMO (tripinfo avec émissions) -> kpi.py
  - KPI LOCAUX (B1, C1) : mesurés par TraCI à chaque seconde sur la zone = arêtes qui touchent B1 ou C1
  - Sécurité : SSM (TTC, DRAC, PET) écrits par SUMO, filtrés autour de B1 et C1 par kpi.py"""
@@ -21,7 +21,7 @@ def in_zone(road):
 def mode_of(vid):
     return "bus" if vid.startswith("bus") else "bike" if vid.startswith("bike") else "car"
 
-adds = f"{SC}/busstops.add.xml,{SC}/tls_variants.add.xml"
+adds = f"{SC}/busstops.add.xml,{SC}/tls_webster.add.xml,{SC}/tls_teacher.add.xml"
 cmd = ["sumo", "-c", os.path.join(SC, "group01_fixed.sumocfg"), "--additional-files", adds, "--seed", seed,
        "--tripinfo-output", f"{out}/tripinfo.xml", "--tripinfo-output.write-unfinished", "true",
        "--summary-output", f"{out}/summary.xml", "--device.emissions.probability", "1",
@@ -32,7 +32,7 @@ if os.environ.get("SSM", "1") == "1":       # SSM = lent : SSM=0 pour comparer r
             "--device.ssm.file", f"{out}/ssm.xml", "--device.ssm.write-positions", "true"]
 traci.start(cmd)
 # SUMO active par défaut le DERNIER programme chargé : on force donc explicitement le programme voulu
-for m in MY: traci.trafficlight.setProgram(m, "0" if prog == "net0" else prog)
+for m in MY: traci.trafficlight.setProgram(m, prog)   # "webster" or "teacher"
 
 acc = {md: collections.Counter() for md in ("car", "bus", "bike")}
 seen = {md: set() for md in acc}

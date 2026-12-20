@@ -1,4 +1,4 @@
-"""Refait les resultats du livrable 1 : 2 plans (Webster 'std_c120' et plan du prof 'teacher') x 3 graines.
+"""Refait les resultats du livrable 1 : 2 plans (Webster 'webster' et plan du prof 'teacher') x 3 graines.
 Ecrit results/d1/kpi_final.json, queue_series_300s.json et safety_s1.json (les fichiers lus par le notebook).
 usage (depuis la racine) :  python scripts/reproduce_d1.py          (environ 15 a 25 minutes)
 Prerequis : python scripts/build_net.py, make_demand.py, demand_analysis.py, make_tls.py deja lances,
@@ -7,7 +7,7 @@ import os, sys, csv, json, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import kpi
-PLANS, SEEDS = ["std_c120", "teacher"], [1, 2, 3]
+PLANS, SEEDS = ["webster", "teacher"], [1, 2, 3]
 RUNS = os.path.join(ROOT, "runs", "d1"); OUT = os.path.join(ROOT, "results", "d1")
 os.makedirs(RUNS, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 

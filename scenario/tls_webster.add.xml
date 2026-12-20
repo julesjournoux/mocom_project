@@ -1,5 +1,5 @@
 <additional>
-  <tlLogic id="B1" type="static" programID="group01_fixed" offset="0">
+  <tlLogic id="B1" type="static" programID="webster" offset="0">
     <phase duration="21" state="GgGGrgrrrGgGGrgrrr"/>
     <phase duration="3" state="ygyyrgrrrygyyrgrrr"/>
     <phase duration="1" state="rgrrrgrrrrgrrrgrrr"/>
@@ -13,7 +13,7 @@
     <phase duration="3" state="rgrrrgrryrgrrrgrry"/>
     <phase duration="1" state="rgrrrgrrrrgrrrgrrr"/>
   </tlLogic>
-  <tlLogic id="C1" type="static" programID="group01_fixed" offset="0">
+  <tlLogic id="C1" type="static" programID="webster" offset="0">
     <phase duration="25" state="gGGrgrrrgGGrgrrr"/>
     <phase duration="3" state="gyyrgrrrgyyrgrrr"/>
     <phase duration="1" state="grrrgrrrgrrrgrrr"/>

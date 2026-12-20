@@ -4,7 +4,7 @@
   <input>
     <net-file value="ff_multimodal.net.xml"/>
     <route-files value="../sumo/ff_heterogeneous.rou.xml,multimodal.rou.xml"/>
-    <additional-files value="busstops.add.xml,tls_group01_fixed.add.xml"/>
+    <additional-files value="busstops.add.xml,tls_webster.add.xml"/>
   </input>
   <time><begin value="0"/><end value="3600"/></time>
   <processing><ignore-route-errors value="true"/><time-to-teleport value="-1"/></processing>
